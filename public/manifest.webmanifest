@@ -1,0 +1,10 @@
+{
+  "name": "MeroNotes",
+  "short_name": "MeroNotes",
+  "description": "Personal study notes shared on your Wi-Fi.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f5fa",
+  "theme_color": "#f4f6fb",
+  "icons": [{ "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

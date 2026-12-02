@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fb">
+  <meta name="description" content="A clear, student-friendly study notebook saved on your laptop and shared over Wi-Fi.">
+  <title>MeroNotes — Student Notebook</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-theme="light">
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark">M<span>n</span></div>
+      <p class="eyebrow">YOUR PERSONAL STUDY NOTEBOOK</p>
+      <h1>Welcome to MeroNotes</h1>
+      <p class="muted login-copy">Keep every question, worked solution and study file in one clear place.</p>
+      <form id="loginForm">
+        <label for="accessCode">Access code</label>
+        <input id="accessCode" type="password" inputmode="numeric" maxlength="12" autocomplete="current-password" placeholder="Enter 0489" required>
+        <button class="primary-btn wide-btn" type="submit">Open my notebook <span>→</span></button>
+      </form>
+      <p id="loginError" class="form-error" role="alert"></p>
+      <p class="tiny-note">Your notes stay on your laptop. Open the Wi-Fi address on your phone to see the same notebook.</p>
+    </div>
+  </section>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark small-mark">M<span>n</span></div>
+        <div><strong>MeroNotes</strong><small>STUDENT NOTEBOOK</small></div>
+      </div>
+      <button id="mobileAddBtn" class="primary-btn sidebar-add">＋ Add question</button>
+      <p class="side-label">SUBJECTS</p>
+      <nav id="subjectNav" class="subject-nav" aria-label="Subjects"></nav>
+      <div class="sidebar-bottom">
+        <div class="sync-indicator"><span class="live-dot"></span><span>Saved on this laptop</span></div>
+        <button id="logoutBtn" class="text-btn">Lock notebook ↗</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="page-heading"><p class="eyebrow">YOUR STUDY LIBRARY</p><h1 id="pageTitle">All notes</h1><p class="page-subtitle">Questions and answers, organised by subject.</p></div>
+        <div class="top-actions">
+          <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search questions or answers…" aria-label="Search notes"></label>
+          <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch to dark mode">☾ <span>Dark mode</span></button>
+          <button id="addBtn" class="primary-btn desktop-add">＋ Add question</button>
+        </div>
+      </header>
+      <div class="content-area">
+        <div class="welcome-strip"><div><strong id="resultCount">Your notebook is ready.</strong><span>Questions and worked answers are saved automatically on this laptop. Open a card to study in full-page mode.</span></div><div class="strip-icon">✎</div></div>
+        <div id="notesGrid" class="notes-grid"></div>
+        <div id="emptyState" class="empty-state hidden"><div class="empty-icon">✎</div><h2 id="emptyTitle">Your notebook is ready</h2><p id="emptyText">Add your first question and answer to get started.</p><button id="emptyAddBtn" class="primary-btn">＋ Add your first question</button></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="noteDialog" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+    <div class="modal-backdrop" data-close="noteDialog"></div>
+    <div class="modal-card form-card">
+      <div class="modal-heading"><div><p class="eyebrow">ADD TO YOUR NOTEBOOK</p><h2 id="formTitle">Add a question</h2><p class="modal-subtitle">Add a question and its complete answer. Both are required.</p></div><button class="icon-btn" data-close="noteDialog" aria-label="Close">×</button></div>
+      <form id="noteForm">
+        <div class="editor-intro"><span class="editor-step">01</span><div><strong>Write the question</strong><small>Question is required. No separate title needed.</small></div></div>
+        <div class="form-row">
+          <div><label for="noteSubject">Subject <span class="required-mark">*</span></label><select id="noteSubject" name="subject" required><option>IIT</option><option>Digital Logic</option><option>Mathematics</option><option>Physics</option><option>C Programming</option></select></div>
+          <div><label for="noteFile">Attach PDF or image <span class="optional">(optional)</span></label><input id="noteFile" name="file" type="file" accept=".pdf,image/jpeg,image/png,image/gif,image/webp"></div>
+        </div>
+
+        <div class="editor-block">
+          <label for="noteQuestion">Question <span class="required-mark">*</span></label>
+          <textarea id="noteQuestion" name="question" rows="4" placeholder="Write or paste the complete question…" required></textarea>
+          <div class="math-help"><p>Math tip: type <code>1/2</code>, <code>(x+1)/(x-2)</code> or <code>x^2</code>. See the live textbook-style preview below.</p><div id="questionPreview" class="math-preview">Your formatted question will appear here.</div></div>
+        </div>
+
+        <div class="editor-block">
+          <label for="noteAnswer">Answer / solution <span class="required-mark">*</span></label>
+          <textarea id="noteAnswer" name="answer" rows="8" placeholder="Write the answer step by step. Keep each step on a new line…" required></textarea>
+          <div class="math-help"><p>Write each working step on a new line. Fractions such as <code>1/2</code> display vertically, with the numerator above the denominator.</p><div id="answerPreview" class="math-preview">Your formatted solution will appear here.</div></div>
+        </div>
+
+        <p class="file-hint">PDF and image attachments up to 30 MB. Your question and answer are saved together in the notebook.</p>
+        <p id="noteFormError" class="form-error" role="alert"></p>
+        <div class="modal-actions"><button type="button" class="secondary-btn" data-close="noteDialog">Cancel</button><button id="saveNoteBtn" type="submit" class="primary-btn">Save question &amp; answer <span>→</span></button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="detailDialog" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-backdrop" data-close="detailDialog"></div>
+    <article class="modal-card detail-card">
+      <div class="modal-heading detail-heading">
+        <div><p id="detailSubject" class="eyebrow">SUBJECT</p><h2 id="detailTitle">Question</h2></div>
+        <div class="detail-actions"><button id="readFullBtn" class="primary-btn small-btn">Read full page ↗</button><button id="editNoteBtn" class="secondary-btn small-btn">Edit</button><button id="deleteNoteBtn" class="danger-btn small-btn">Delete</button><button class="icon-btn" data-close="detailDialog" aria-label="Close">×</button></div>
+      </div>
+      <div id="detailBody" class="detail-body"></div>
+    </article>
+  </div>
+
+  <div id="readingDialog" class="modal reading-modal hidden" role="dialog" aria-modal="true" aria-label="Full page reading view">
+    <div class="modal-backdrop" data-close="readingDialog"></div>
+    <article class="reading-card">
+      <header class="reading-toolbar"><div><span id="readingSubject" class="reading-subject">SUBJECT</span><strong>Study view</strong></div><div class="reading-controls"><button id="readingZoomOut" class="viewer-btn" aria-label="Make text smaller">A−</button><button id="readingZoomReset" class="viewer-btn">Reset</button><button id="readingZoomIn" class="viewer-btn" aria-label="Make text larger">A＋</button><button id="readingFullscreen" class="viewer-btn">Full screen</button><button class="viewer-btn close-viewer" data-close="readingDialog" aria-label="Close reading view">×</button></div></header>
+      <div id="readingScroll" class="reading-scroll"><div id="readingContent" class="reading-content"></div></div>
+    </article>
+  </div>
+
+  <div id="viewerDialog" class="modal viewer-modal hidden" role="dialog" aria-modal="true" aria-label="Attachment viewer">
+    <div class="modal-backdrop" data-close="viewerDialog"></div>
+    <div class="viewer-card"><div class="viewer-toolbar"><span id="viewerName">Attachment</span><div><button id="zoomOutBtn" class="viewer-btn" aria-label="Zoom out">−</button><button id="zoomResetBtn" class="viewer-btn">Fit</button><button id="zoomInBtn" class="viewer-btn" aria-label="Zoom in">＋</button><button id="fullscreenBtn" class="viewer-btn">Full screen</button><button class="viewer-btn close-viewer" data-close="viewerDialog" aria-label="Close viewer">×</button></div></div><div id="viewerStage" class="viewer-stage"></div></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
